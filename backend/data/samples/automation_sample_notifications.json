@@ -1,0 +1,24 @@
+[
+  {
+    "notification_id": "notification_sample_001",
+    "task_id": "automation_task_weekly_backtest_refresh",
+    "run_id": null,
+    "level": "info",
+    "title": "每周策略回测刷新已启用",
+    "message": "每周五 18:00 自动运行动量轮动策略回测。",
+    "channel": "in_app",
+    "status": "read",
+    "created_at": "2024-06-01T10:00:00"
+  },
+  {
+    "notification_id": "notification_sample_002",
+    "task_id": "automation_task_daily_data_update",
+    "run_id": null,
+    "level": "warning",
+    "title": "数据更新任务配置提醒",
+    "message": "当前使用 sample 数据源，生产环境请配置真实数据源。",
+    "channel": "in_app",
+    "status": "unread",
+    "created_at": "2024-06-15T08:00:00"
+  }
+]

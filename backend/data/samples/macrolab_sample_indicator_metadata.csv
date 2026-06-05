@@ -1,0 +1,16 @@
+indicator_code,indicator_name,category,frequency,unit,direction,description
+PMI,制造业PMI,growth,monthly,index,positive,PMI高于50通常表示制造业扩张
+CPI_YOY,CPI同比,inflation,monthly,percent,neutral,衡量居民消费价格同比变化
+PPI_YOY,PPI同比,inflation,monthly,percent,neutral,衡量工业生产者出厂价格同比变化
+M2_YOY,M2同比,liquidity,monthly,percent,positive,广义货币供应量同比增速
+TSF_YOY,社融存量同比,credit,monthly,percent,positive,社会融资规模存量同比增速
+CREDIT_GROWTH,信贷增速,credit,monthly,percent,positive,金融机构贷款余额同比增速
+CGB_10Y,10年期国债收益率,interest_rate,monthly,percent,negative,10年期国债到期收益率
+CGB_1Y,1年期国债收益率,interest_rate,monthly,percent,negative,1年期国债到期收益率
+CREDIT_SPREAD,信用利差,interest_rate,monthly,bps,negative,AA+企业债与国债利差
+USD_CNY,美元兑人民币,exchange_rate,monthly,rate,negative,美元兑人民币汇率
+EXPORT_YOY,出口同比,external,monthly,percent,positive,出口金额同比增速
+IMPORT_YOY,进口同比,external,monthly,percent,positive,进口金额同比增速
+INDUSTRIAL_PRODUCTION_YOY,工业增加值同比,growth,monthly,percent,positive,规模以上工业增加值同比增速
+RETAIL_SALES_YOY,社会消费品零售同比,growth,monthly,percent,positive,社会消费品零售总额同比增速
+FIXED_ASSET_INVESTMENT_YOY,固定资产投资同比,growth,monthly,percent,positive,固定资产投资完成额同比增速

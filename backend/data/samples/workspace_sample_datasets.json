@@ -1,0 +1,30 @@
+[
+  {
+    "dataset_id": "ds_001",
+    "name": "BacktestLab sample multi-asset prices",
+    "data_source": "sample",
+    "data_type": "price",
+    "path_or_table": "data/samples/backtestlab_sample_prices.csv",
+    "start_date": "2014-01-31",
+    "end_date": "2025-12-31",
+    "symbols": [
+      "CSI300",
+      "CGB10Y",
+      "COMMODITY",
+      "GOLD",
+      "CASH"
+    ],
+    "description": "用于策略回测的 synthetic sample 多资产价格数据。"
+  },
+  {
+    "dataset_id": "ds_002",
+    "name": "MacroLab sample macro indicators",
+    "data_source": "sample",
+    "data_type": "macro",
+    "path_or_table": "data/samples/macrolab_sample_indicators.csv",
+    "start_date": "2013-01-31",
+    "end_date": "2025-12-31",
+    "symbols": [],
+    "description": "用于宏观分析的 sample 宏观指标数据。"
+  }
+]

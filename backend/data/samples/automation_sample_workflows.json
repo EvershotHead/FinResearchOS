@@ -1,0 +1,61 @@
+[
+  {
+    "workflow_id": "sample_workflow_macro_backtest",
+    "name": "样例：宏观 + 回测 + AI 总结流水线",
+    "description": "运行宏观分析、回测、AI 总结和项目导出。",
+    "workspace_project_id": "sample_project_macro_rotation",
+    "steps": [
+      {
+        "step_id": "macro",
+        "name": "运行 MacroLab 宏观分析",
+        "task_type": "macro_analysis",
+        "config": {
+          "macro_source": "sample",
+          "generate_report": true
+        },
+        "depends_on": [],
+        "output_key": "macro_result"
+      },
+      {
+        "step_id": "backtest",
+        "name": "运行 BacktestLab 动量轮动回测",
+        "task_type": "backtest_run",
+        "config": {
+          "strategy_type": "momentum_rotation",
+          "price_source": "sample",
+          "generate_report": true
+        },
+        "depends_on": [
+          "macro"
+        ],
+        "output_key": "backtest_result"
+      },
+      {
+        "step_id": "summary",
+        "name": "生成 AI 项目摘要",
+        "task_type": "ai_summary",
+        "config": {
+          "provider": "mock",
+          "summary_type": "workspace_project",
+          "save_as_note": true
+        },
+        "depends_on": [
+          "backtest"
+        ],
+        "output_key": "ai_summary"
+      },
+      {
+        "step_id": "export",
+        "name": "导出 Workspace Markdown",
+        "task_type": "workspace_export",
+        "config": {
+          "format": "markdown"
+        },
+        "depends_on": [
+          "summary"
+        ],
+        "output_key": "export_result"
+      }
+    ]
+  }
+]

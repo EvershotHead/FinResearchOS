@@ -1,0 +1,24 @@
+[
+  {
+    "project_id": "sample_project_macro_rotation",
+    "title": "样例研究：宏观状态下的多资产轮动策略",
+    "description": "使用 MacroLab、PortfolioLab 和 BacktestLab 的 sample 数据研究宏观状态与多资产轮动策略表现。",
+    "project_type": "multi_module_research",
+    "status": "active",
+    "priority": "high",
+    "tags": [
+      "sample",
+      "macro",
+      "backtest",
+      "portfolio",
+      "rotation"
+    ],
+    "owner": "researcher",
+    "start_date": "2024-01-01",
+    "due_date": null,
+    "created_at": "2024-06-01T10:00:00",
+    "updated_at": "2024-06-15T14:30:00",
+    "archived_at": null,
+    "metadata": {}
+  }
+]

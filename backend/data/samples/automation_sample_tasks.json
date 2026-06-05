@@ -1,0 +1,103 @@
+[
+  {
+    "task_id": "automation_task_daily_data_update",
+    "name": "每日数据更新",
+    "description": "每日自动更新市场数据并执行质量检查。",
+    "task_type": "data_update",
+    "status": "enabled",
+    "schedule": {
+      "schedule_type": "cron",
+      "cron_expression": "0 8 * * 1-5",
+      "timezone": "Asia/Shanghai"
+    },
+    "config": {
+      "data_source": "sample",
+      "fallback_to_sample": true
+    },
+    "tags": [
+      "daily",
+      "data"
+    ]
+  },
+  {
+    "task_id": "automation_task_weekly_macro_report",
+    "name": "每周宏观研究报告",
+    "description": "每周一运行宏观分析并生成报告。",
+    "task_type": "macro_analysis",
+    "status": "enabled",
+    "schedule": {
+      "schedule_type": "cron",
+      "cron_expression": "0 9 * * 1",
+      "timezone": "Asia/Shanghai"
+    },
+    "config": {
+      "macro_source": "sample",
+      "generate_report": true,
+      "generate_ai_summary": true
+    },
+    "tags": [
+      "weekly",
+      "macro"
+    ]
+  },
+  {
+    "task_id": "automation_task_monthly_portfolio_review",
+    "name": "每月组合风险复盘",
+    "description": "每月运行组合风险分析和压力测试。",
+    "task_type": "portfolio_analysis",
+    "status": "enabled",
+    "schedule": {
+      "schedule_type": "cron",
+      "cron_expression": "0 18 28 * *",
+      "timezone": "Asia/Shanghai"
+    },
+    "config": {
+      "portfolio_source": "sample",
+      "run_stress_test": true,
+      "generate_report": true
+    },
+    "tags": [
+      "monthly",
+      "portfolio"
+    ]
+  },
+  {
+    "task_id": "automation_task_weekly_backtest_refresh",
+    "name": "每周策略回测刷新",
+    "description": "每周五刷新策略回测结果。",
+    "task_type": "backtest_run",
+    "status": "enabled",
+    "schedule": {
+      "schedule_type": "cron",
+      "cron_expression": "0 18 * * 5",
+      "timezone": "Asia/Shanghai"
+    },
+    "config": {
+      "strategy_type": "momentum_rotation",
+      "price_source": "sample",
+      "generate_report": true
+    },
+    "tags": [
+      "weekly",
+      "backtest"
+    ]
+  },
+  {
+    "task_id": "automation_task_project_pipeline",
+    "name": "项目级研究流水线",
+    "description": "执行宏观、回测、AI 总结和项目导出的完整流水线。",
+    "task_type": "research_pipeline",
+    "status": "enabled",
+    "schedule": {
+      "schedule_type": "manual"
+    },
+    "config": {
+      "workspace_project_id": "sample_project_macro_rotation",
+      "stop_on_failure": true
+    },
+    "tags": [
+      "pipeline",
+      "project"
+    ]
+  }
+]

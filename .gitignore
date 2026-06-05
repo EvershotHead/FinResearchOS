@@ -1,0 +1,70 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+GithubAcesstoken.txt
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+.vercel
+
+# Data (not committed)
+data/*.db
+data/uploads/
+data/reports/
+*.duckdb
+
+# Operations & runtime data
+**/data/ops/
+**/data/portal/
+**/data/governance/
+**/data/copilot/
+**/data/workspace/
+**/data/automation/
+**/data/backups/
+**/data/diagnostics/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Large data files
+*.parquet
+*.h5
+*.hdf5
+
+# Demo artifacts
+demo_artifacts/
+
+# Claude Code
+.claude/

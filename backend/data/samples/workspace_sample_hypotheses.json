@@ -1,0 +1,28 @@
+[
+  {
+    "hypothesis_id": "hyp_001",
+    "statement": "在复苏状态下，权益资产样本内表现可能相对较强。",
+    "rationale": "MacroLab 结果显示增长动量为正时，权益资产收益较高。",
+    "status": "untested",
+    "confidence": null,
+    "evidence_item_ids": []
+  },
+  {
+    "hypothesis_id": "hyp_002",
+    "statement": "动量轮动策略可能降低组合最大回撤。",
+    "rationale": "通过轮动到动量最强的资产，避免持有表现最差的资产。",
+    "status": "inconclusive",
+    "confidence": 0.6,
+    "evidence_item_ids": [
+      "item_backtest_run"
+    ]
+  },
+  {
+    "hypothesis_id": "hyp_003",
+    "statement": "交易成本假设对策略表现影响显著。",
+    "rationale": "高换手率策略对佣金和滑点敏感。",
+    "status": "untested",
+    "confidence": null,
+    "evidence_item_ids": []
+  }
+]

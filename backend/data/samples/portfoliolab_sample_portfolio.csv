@@ -1,0 +1,6 @@
+portfolio_id,portfolio_name,symbol,asset_name,asset_class,weight,currency
+P001,样例多资产组合,CSI300,沪深300,equity,0.35,CNY
+P001,样例多资产组合,CGB10Y,10年期国债,bond,0.3,CNY
+P001,样例多资产组合,COMMODITY,商品指数,commodity,0.15,CNY
+P001,样例多资产组合,GOLD,黄金,gold,0.1,CNY
+P001,样例多资产组合,CASH,现金,cash,0.1,CNY
