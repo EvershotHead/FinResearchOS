@@ -1,14 +1,42 @@
 """FastAPI main application"""
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .core.config import settings
 from .api import health, data_sources, analysis, factors, events, macro, portfolio, backtest, ai, workspace, automation, ops, governance, portal
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan: run startup and shutdown logic."""
+    from pathlib import Path
+
+    # Ensure data directories exist
+    for dir_path in [settings.DATA_DIR, settings.SAMPLE_DATA_DIR,
+                     settings.UPLOAD_DIR, settings.REPORT_OUTPUT_DIR]:
+        Path(dir_path).mkdir(parents=True, exist_ok=True)
+
+    # Initialize database
+    from .core.database import db_manager
+    db_manager.get_connection()
+
+    # Warm up the CSV provider (loads any available sample data)
+    from .providers import CSVProvider
+    CSVProvider()
+
+    yield
+
+    # Shutdown: close the database connection
+    db_manager.close()
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="Financial Research Operating System - Backend API"
+    description="Financial Research Operating System - Backend API",
+    lifespan=lifespan,
 )
 
 # CORS middleware
@@ -44,32 +72,6 @@ app.include_router(automation.router)
 app.include_router(ops.router)
 app.include_router(governance.router)
 app.include_router(portal.router)
-
-
-@app.on_event("startup")
-async def startup_event():
-    """Initialize on startup"""
-    from pathlib import Path
-
-    # Ensure data directories exist
-    for dir_path in [settings.DATA_DIR, settings.SAMPLE_DATA_DIR,
-                     settings.UPLOAD_DIR, settings.REPORT_OUTPUT_DIR]:
-        Path(dir_path).mkdir(parents=True, exist_ok=True)
-
-    # Initialize database
-    from .core.database import db_manager
-    db_manager.get_connection()
-
-    # Load sample data if exists
-    from .providers import CSVProvider
-    csv_provider = CSVProvider()
-
-
-@app.on_event("shutdown")
-async def shutdown_event():
-    """Cleanup on shutdown"""
-    from .core.database import db_manager
-    db_manager.close()
 
 
 @app.get("/")

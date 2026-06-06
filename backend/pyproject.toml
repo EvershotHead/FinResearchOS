@@ -1,0 +1,11 @@
+[project]
+name = "finresearchos-backend"
+version = "0.1.0"
+description = "FinResearchOS - Financial Research Operating System backend API"
+# The codebase uses PEP 604 union type syntax (e.g. `list | dict`, `str | None`)
+# in runtime-evaluated annotations, which requires Python 3.10 or newer.
+# The reference deployment image is python:3.11-slim (see Dockerfile).
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

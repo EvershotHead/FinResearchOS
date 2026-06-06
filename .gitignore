@@ -27,11 +27,12 @@ node_modules/
 .next/
 out/
 .vercel
+*.tsbuildinfo
 
-# Data (not committed)
-data/*.db
-data/uploads/
-data/reports/
+# Data (not committed) — patterns use **/ so they also match backend/data/*
+**/data/*.db
+**/data/uploads/
+**/data/reports/
 *.duckdb
 
 # Operations & runtime data

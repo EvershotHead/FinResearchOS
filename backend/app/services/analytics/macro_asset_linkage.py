@@ -86,6 +86,12 @@ class MacroAssetLinkageService:
                     if len(aligned) < 12:
                         continue
 
+                    # A correlation is undefined when either series is constant
+                    # (zero variance). Skip those to avoid spurious NaN results
+                    # and numpy "invalid value encountered in divide" warnings.
+                    if aligned["indicator"].std() == 0 or aligned["asset_return"].std() == 0:
+                        continue
+
                     # Calculate correlation
                     if method == "pearson":
                         corr = aligned["indicator"].corr(aligned["asset_return"])
