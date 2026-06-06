@@ -1,3 +1,6 @@
+# Python >= 3.10 required (PEP 604 union type hints are used at runtime).
+# Reference runtime: Python 3.11 (see backend/Dockerfile).
+#
 # Core
 fastapi>=0.104.0
 uvicorn[standard]>=0.24.0
